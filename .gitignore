@@ -25,6 +25,7 @@ input/
 output/
 .env
 */
+!gear/
 
 *.secrets
 __*
