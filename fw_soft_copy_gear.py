@@ -54,7 +54,7 @@ sub_df = sub_df.drop(columns=['Session']).drop_duplicates().reset_index(drop=Tru
 # ========================= Main processes ========================================
 ## Initialize gear
 # define the gear name (needs to match that in Flywheel config file)
-gear_name = 'soft-copy'
+gear_name = 'fw-soft-copy'
 gear2run = fw.lookup(f'gears/{gear_name}')
 
 # iterate through projects and queue job for each

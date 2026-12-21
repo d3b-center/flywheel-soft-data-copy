@@ -1,0 +1,92 @@
+{
+  "name": "fw-soft-copy",
+  "inputs": {
+    "api-key": {
+      "base": "api-key"
+    }
+  },
+  "config": {
+    "debug": {
+      "default": false,
+      "description": "Log debug messages",
+      "type": "boolean"
+    },
+    "target-project": {
+      "description": "The project ID or flywheel path (group/project) to copy sessions to.  If just a project label is provided, the gear will assume that the target project is in the same group as the source project.",
+      "type": "string"
+    },
+    "subjects-to-include": {
+      "description": "A list of the subject IDs to retain, multiple subject IDs should be separated by a comma",
+      "type": "string",
+      "optional": true
+    },
+    "include-filter": {
+      "description": "A file filter to only copy sessions that match.  Filter format is flywheel finder format, and is used the same as in smart-copy.  Leave blank to copy everything.",
+      "type": "string",
+      "optional": true
+    },
+    "exclude-filter": {
+      "description": "A file filter to exclude sessions that match.  Filter format is flywheel finder format, and is used the same as in smart-copy.",
+      "type": "string",
+      "optional": true
+    },
+    "duplicate-strategy": {
+      "description": "The strategy to use when a session already exists in the target project.",
+      "enum": [
+        "skip",
+        "replace"
+      ],
+      "type": "string"
+    },
+    "session-suffix": {
+      "description": "A suffix to append to the session labels while moving to the target project.  Sessions in the source project will be unaffected.",
+      "type": "string",
+      "optional": true
+    },
+    "intermediate-group": {
+      "description": "If you do not have proper permissions to create a project in the group of the source project, the gear will fail since it tries to make a smart-copy of the source project in its same group.  Specify a group id here to create the smart-copy in if necessary.  This is only for a temporary copy, and the project will be deleted after.",
+      "optional": true,
+      "type": "string"
+    }
+  },
+  "custom": {
+    "flywheel": {
+      "show-job": true,
+      "classification": {
+        "function": [
+          "Export"
+        ]
+      },
+      "suite": "Export"
+    },
+    "gear-builder": {
+      "category": "analysis",
+      "image": "chop.flywheel.io/fw-soft-copy:0.6.2-d3b1"
+    }
+  },
+  "author": "Flywheel",
+  "maintainer": "Flywheel <support@flywheel.io>",
+  "cite": "",
+  "capabilities": [],
+  "description": "Creates a copy of sessions from a source project to a target project",
+  "environment": {
+    "FLYWHEEL": "/flywheel/v0",
+    "PYTHON_VERSION": "3.12.9",
+    "PWD": "/flywheel/v0",
+    "LANG": "C.UTF-8",
+    "VIRTUAL_ENV": "/venv",
+    "PYTHONPATH": "/venv/lib/python/site-packages",
+    "PATH": "/venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/bin",
+    "_": "/usr/bin/env"
+  },
+  "command": "python run.py",
+  "license": "MIT",
+  "label": "Project Soft Copy (D3b fix)",
+  "url": "https://gitlab.com/flywheel-io/scientific-solutions/gears/soft-copy",
+  "source": "https://gitlab.com/flywheel-io/scientific-solutions/gears/soft-copy",
+  "version": "0.6.2-d3b1",
+  "flywheel": null,
+  "output_configuration": {
+    "enforce_file_version_match": true
+  }
+}
